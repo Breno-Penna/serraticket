@@ -75,6 +75,18 @@ create table lote (
 	constraint fk_lot_setor foreign key (id_setor) references setor(id_setor)
 );
 
+--Autor: Breno Gonçalves Penna Bernardes Cardozo
+create table historico_lote(
+	id_historico_lote serial primary key,
+	id_lote int not null,
+	numero int not null check (numero > 0),
+	preco numeric(10,2) not null check (preco>=0),
+	qtde_ingressos int not null check (qtde_ingressos > 0),
+	data_inicio date not null,
+	data_fim date not null check (data_fim >= data_inicio),
+	constraint fk_hist_lote foreign key (id_lote) references lote(id_lote)
+);
+
 -- Autor: Marcelo Pelegrino Corrêa
 create table pedido (
 	id_pedido serial primary key,
